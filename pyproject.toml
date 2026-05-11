@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "clodtok"
+version = "0.1.4"
+description = "Capture the x-api-key header that Claude Code sends, via mitmproxy."
+readme = "README.md"
+# Upper-bounded because mitmproxy -> aioquic doesn't ship win_arm64 wheels for cp314 yet.
+requires-python = ">=3.10,<3.14"
+license = { text = "MIT" }
+authors = [{ name = "Your Name", email = "you@example.com" }]
+keywords = ["claude", "claude-code", "mitmproxy", "api-key"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+]
+dependencies = []
+
+[project.scripts]
+clodtok = "clodtok.extract:main"
+
+[project.urls]
+Homepage = "https://example.com/clodtok"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clodtok"]
